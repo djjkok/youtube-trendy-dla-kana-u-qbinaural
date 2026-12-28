@@ -1,0 +1,13 @@
+# Pakiety
+node_modules/
+# Wyniki renderowania
+out/
+*.mp4
+*.wav
+*.zip
+okladka.jpg
+src/timeline.json
+src/list.txt
+__pycache__/
+# Sekrety
+.env*
