@@ -11,3 +11,6 @@ list.txt
 __pycache__/
 # Sekrety
 .env*
+*.bin
+mysli/sim.json
+mysli/events.json
