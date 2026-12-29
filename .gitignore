@@ -6,8 +6,8 @@ out/
 *.wav
 *.zip
 okladka.jpg
-src/timeline.json
-src/list.txt
+timeline.json
+list.txt
 __pycache__/
 # Sekrety
 .env*
