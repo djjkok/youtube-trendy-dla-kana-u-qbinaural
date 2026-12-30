@@ -1,5 +1,5 @@
 # Pakiety
-node_modules/
+node_modules
 # Wyniki renderowania
 out/
 *.mp4
