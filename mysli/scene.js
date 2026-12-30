@@ -49,7 +49,8 @@ window.render=(i,th)=>{const t=i/TL.fps,C=TL.calm,Wk=TL.wake,f=Math.min(i,F-1),c
  const lidv=Math.max(close,bk,.0),wide=woke?1.22:1+.22*pan+(t<.5?.18:0);
  eyes.forEach(e=>{e.g.scale.setScalar(wide*(1-.08*close));e.lid.rotation.x=mix(-1.25,.10,lidv);e.lo.rotation.x=mix(.95,-.0,lidv);const px=Math.sin(t*(2+pan*13))*.035*(1-close),py=(t<.4?.05:woke?.0:.02*Math.sin(t*3.1+pan*t*9));e.p.position.set(px,py,.055);e.p.visible=e.g.children[2].visible=lidv<.75;e.p.scale.setScalar(1-.35*pan-(woke?.3:0));e.br.position.y=.25+.05*pan+(woke?.06:0)+(t<.6?.05:0)-.02*close;e.br.rotation.z=Math.PI/2+e.s*(-.35*pan+.1*close);e.lash.visible=close>.96});
  mouth.visible=close<.5;smile.visible=close>=.5;mouth.scale.set(1+.5*pan,.35+pan*1.1+(woke?.5:0)+.12*Math.abs(Math.sin(t*14))*(t<C?1:0),.5);
- const jig=pan*.018;hd.position.set(jig*Math.sin(t*61),1.42+jig*Math.sin(t*77)-(Math.abs(t-.33)<.16?.05*(1-Math.abs(t-.33)/.16):0)+.012*Math.sin(t*1.8)*calm,-.85);hd.rotation.z=.05*Math.sin(t*2.1)*pan+.10*close;hd.rotation.x=-.05*close;
+ let hb0=0;if(t<C)for(const a of TL.hits)if(t>=a&&t-a<.35)hb0=Math.max(hb0,.06*Math.sin(Math.min(1,(t-a)/.05)*1.57)*Math.exp(-(t-a)*11));
+ const jig=pan*.018;hd.position.set(jig*Math.sin(t*61),1.42+jig*Math.sin(t*77)+.012*Math.sin(t*1.8)*calm-hb0,-.85);hd.scale.set(1+hb0*.9,1-hb0*1.6,1+hb0*.9);hd.rotation.z=.05*Math.sin(t*2.1)*pan+.10*close;hd.rotation.x=-.05*close;
  const hd0=sm(C-.28,C,t);hp.visible=t>C-.28&&!woke;hp.position.y=mix(1.5,0,hd0);hp.scale.setScalar(1+.10*Math.exp(-c*9)*Math.cos(c*32)*(c>0?1:0));body.scale.y=.5+.035*Math.sin(t*1.8)*calm;
  // kamera i nastroj
  const z=sm(.6,6.3,t)*(1-sm(C+1.6,Wk-.6,t));cam.position.set(pan*.02*Math.sin(t*50),mix(2.05,3.45,z),mix(2.75,6.9,z));cam.lookAt(0,mix(1.72,1.85,z),mix(-.85,-.2,z));cam.updateProjectionMatrix();
