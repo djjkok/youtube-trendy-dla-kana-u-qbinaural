@@ -11,6 +11,6 @@ if(still==='seg'){const[k,K]=[+process.argv[3],+process.argv[4]],a=Math.floor(N*
  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',''+TL.fps,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-threads','1','-crf','15','-maxrate','30M','-bufsize','30M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`seg${k}.mp4`],{stdio:['pipe','inherit','inherit']});
  for(let i=a;i<z;i++)if(!ff.stdin.write(await shot(p,i)))await new Promise(r=>ff.stdin.once('drain',r));
  ff.stdin.end();await new Promise(r=>ff.on('close',r))}
-else if(still==='thumb'){const p=await open();fs.writeFileSync(process.argv[3],Buffer.from((await p.evaluate(i=>{render(i,1);return document.getElementById('o').toDataURL('image/jpeg',.95)},Math.round(9.6*TL.fps))).split(',')[1],'base64'))}
+else if(still==='thumb'){const p=await open();fs.writeFileSync(process.argv[3],Buffer.from((await p.evaluate(i=>{render(i,1);return document.getElementById('o').toDataURL('image/jpeg',.95)},Math.round(7.0*TL.fps))).split(',')[1],'base64'))}
 else if(still){const p=await open();for(const s of still.split(',')){const t0=Date.now();fs.writeFileSync(`${process.argv[3]}/s${s}.jpg`,await shot(p,Math.round(s*TL.fps)));console.log(s,Date.now()-t0,'ms')}}
 await b.close();srv.close()})();

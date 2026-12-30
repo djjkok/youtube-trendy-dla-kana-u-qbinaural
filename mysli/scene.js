@@ -9,7 +9,7 @@ const add=(g,m,x=0,y=0,z=0,p=S,sh=true)=>{const o=new T.Mesh(g,m);o.position.set
 const bx=(a,b,c,r=.04)=>new RB(a,b,c,4,r),sp=(r,...a)=>new T.SphereGeometry(r,40,28,...a);
 // pokoj
 for(let i=0;i<9;i++)add(bx(.375,.1,7,.01),M(['#7a4a2c','#84522f','#6f4327'][i%3],.55),-1.52+i*.38,-.05,1.8);
-const wall=M('#3f4a86',.95);add(new T.BoxGeometry(3.6,5.6,.1),wall,0,2.8,-1.56);add(new T.BoxGeometry(.1,5.6,3.2),wall,-1.76,2.8,0);add(new T.BoxGeometry(.1,5.6,3.2),wall,1.76,2.8,0);
+const wall=M('#34407c',.95);add(new T.BoxGeometry(3.6,5.6,.1),wall,0,2.8,-1.56);add(new T.BoxGeometry(.1,5.6,3.2),wall,-1.76,2.8,0);add(new T.BoxGeometry(.1,5.6,3.2),wall,1.76,2.8,0);
 add(bx(3.4,.14,.05,.02),M('#e9e6f5',.6),0,.07,-1.49);
 // okno z ksiezycem
 {const c=new OffscreenCanvas(512,640),g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,640);q.addColorStop(0,'#0c1446');q.addColorStop(1,'#33509c');g.fillStyle=q;g.fillRect(0,0,512,640);for(let i=0;i<70;i++){g.globalAlpha=.3+rnd()*.7;g.fillStyle='#fff';g.beginPath();g.arc(rnd()*512,rnd()*640,1+rnd()*3,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='#fff6d4';g.shadowColor='#fff2b8';g.shadowBlur=60;g.beginPath();g.arc(340,200,78,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#ead9a4';for(const[a,b,r]of[[315,180,16],[365,225,12],[350,165,8]]){g.beginPath();g.arc(a,b,r,0,7);g.fill()}
@@ -33,8 +33,8 @@ const face=k=>{const c=new OffscreenCanvas(1024,512),g=c.getContext('2d');g.fill
 const COL=['#ff4d5e','#ffb020','#ffe14a','#3ddc84','#35b8ff','#9a6bff','#ff7ad1'];const sets=[0,1].map(k=>{const ids=[...Array(N).keys()].filter(i=>(i%2)==k);const m=new T.InstancedMesh(new T.SphereGeometry(1,22,15),new T.MeshPhysicalMaterial({map:face(k),roughness:.3,clearcoat:.6,emissive:'#ffffff',emissiveIntensity:0}),ids.length);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;ids.forEach((id,j)=>m.setColorAt(j,new T.Color(COL[(id*5+id%3)%7])));S.add(m);return{m,ids}});
 const ph=[...Array(N)].map(()=>[rnd(),rnd(),rnd()]);
 // swiatlo
-const moon=new T.DirectionalLight('#a9c2ff',2.2);moon.position.set(-2.5,6.5,5);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-3.5,right:3.5,top:4,bottom:-3.5,near:1,far:14});moon.shadow.normalBias=.02;S.add(moon);
-const lamp=new T.PointLight('#ffb25e',9,7,1.7);lamp.position.set(1.25,1.6,-.7);S.add(lamp);const key=new T.PointLight('#ffe6cf',7,8,1.6);key.position.set(.3,3.3,2.2);S.add(key);S.add(new T.HemisphereLight('#7f92ff','#3a2440',.7));
+const moon=new T.DirectionalLight('#7f9dff',2.2);moon.position.set(-2.5,6.5,5);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-3.5,right:3.5,top:4,bottom:-3.5,near:1,far:14});moon.shadow.normalBias=.02;S.add(moon);
+const lamp=new T.PointLight('#ffb25e',9,7,1.7);lamp.position.set(1.25,1.6,-.7);S.add(lamp);const key=new T.PointLight('#ffe6cf',7,8,1.6);key.position.set(.3,3.3,2.2);S.add(key);S.add(new T.HemisphereLight('#5a6fe0','#20142e',.38));
 const cam=new T.PerspectiveCamera(60,W/H,.05,60);const cl=(v)=>Math.max(0,Math.min(1,v)),sm=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k;
 const fit=(s,size,mx=940)=>{x2.font=`800 ${size}px A`;const w=x2.measureText(s).width;return w>mx?size*mx/w:size};
 const line=(s,y,size,c='#fff',a=1)=>{size=fit(s,size);x2.globalAlpha=a;x2.font=`800 ${size}px A`;x2.textAlign='center';x2.lineJoin='round';x2.lineWidth=size*.18;x2.strokeStyle='#0a0d20';x2.strokeText(s,W/2,y);x2.fillStyle=c;x2.fillText(s,W/2,y);x2.globalAlpha=1};
@@ -54,7 +54,7 @@ window.render=(i,th)=>{const t=i/TL.fps,C=TL.calm,Wk=TL.wake,f=Math.min(i,F-1),c
  const hd0=sm(C-.28,C,t);hp.visible=t>C-.28&&!woke;hp.position.y=mix(1.5,0,hd0);hp.scale.setScalar(1+.10*Math.exp(-c*9)*Math.cos(c*32)*(c>0?1:0));body.scale.y=.5+.035*Math.sin(t*1.8)*calm;
  // kamera i nastroj
  const z=sm(.6,6.3,t)*(1-sm(C+1.6,Wk-.6,t));cam.position.set(pan*.02*Math.sin(t*50),mix(2.05,3.45,z),mix(2.75,6.9,z));cam.lookAt(0,mix(1.72,1.85,z),mix(-.85,-.2,z));cam.updateProjectionMatrix();
- S.environmentIntensity=mix(.42,.25,calm);moon.intensity=mix(2.2,1.5,calm);key.intensity=mix(7,3.2,calm);lamp.intensity=mix(9,6,calm);gl.toneMappingExposure=1.12;
+ S.environmentIntensity=mix(.13,.08,calm);moon.intensity=mix(.95,.80,calm);key.intensity=mix(2.3,1.0,calm);lamp.intensity=mix(8.5,1.3,calm);shade.material.emissiveIntensity=mix(1.5,.25,calm);gl.toneMappingExposure=1.05;
  gl.render(S,cam);x2.drawImage(gl.domElement,0,0);
  if(th){line('My brain',300,220);line('at 3 AM',500,220,'#ffe14a');return}
  if(t<C-.1){line('My brain at 3 AM',250,84);let k=0;TL.thoughts.forEach((a,j)=>{if(t>=a[0])k=j});const a=TL.thoughts[k],p=t-a[0],s=1+(k?.25*Math.exp(-p*14):0);line(a[2],385,(k>3?120:92)*s,'#ffe14a')}
