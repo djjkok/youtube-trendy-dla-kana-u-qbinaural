@@ -23,9 +23,13 @@ while a0+k*b/2<P['quit']-.05:
     if not mut: bass(a,[55,55,110,55,65.4,65.4,130.8,73.4][k%8],.2,.24)
     k+=1
 for c in(P['cat'],P['melon'],P['dom'],P['press']): v=V(.3);add(c-.12,filt(ns(v),1500,9000)*np.sin(np.pi*v/.3)**2,.25)
-# kot: melodyjka "miau"
-for n,f in enumerate((440,523.3,587.3,523.3,659.3,587.3)):
-    a=P['cat']+.02+n*b/2; voice(a,.2,([0,.35,1],[f*.9,f*1.12,f*.85]),[(900,350,1),(1900,400,.5)],.42,5);pluck(a,f*2,.3,.08,.3)
+# kot: wlasna przyspieszajaca melodyjka i wirnik helikoptera
+TK=P['takeoff'];g=.20;x=P['cat']+.02;n=0
+while x<TK+.25:
+    f=[523.3,659.3,784,659.3,880,784][n%6]*(1+.02*n);voice(x,max(.09,g*.9),([0,.4,1],[f*.9,f*1.1,f*.9]),[(900,350,1),(1900,400,.5)],.40,5);pluck(x,f,.25,.07,.3);x+=g;g=max(.10,g*.93);n+=1
+v=V(P['melon']-P['cat']-.1);rt=np.interp(v,[0,1.1,2.3],[1,7.2,10]);q=2*np.pi*np.cumsum(rt)/SR;add(P['cat'],filt(ns(v),250,2200)*np.clip(np.sin(q),0,1)**3*np.interp(v,[0,1,1.5,2.28],[.1,.7,.8,0]),.5,-.2)
+v=V(.7);add(TK+.02,np.sin(2*np.pi*np.cumsum(420+1500*v)/SR)*np.sin(np.pi*v/.7),.13,-.2)
+voice(TK+.1,.75,([0,.3,.6,1],[190,240,170,200]),MM,.30,4)
 # gumki: coraz wyzsze brzdekniecia i trzeszczenie
 B=P['bang'];t0=P['melon'];n=0
 for i in range(26):
@@ -33,14 +37,15 @@ for i in range(26):
 v=V(B-t0-.4);u=v/v[-1];add(t0+.4,filt(ns(v),150,900)*(np.sin(2*np.pi*(18+30*u)*v)>.6)*u*.6,.5)
 v=V(.9);add(B,np.sin(2*np.pi*(50*v+7*(1-np.exp(-v*24))))*np.exp(-v*7),1.0);add(B,filt(ns(v),250,5000)*np.exp(-v*9),.95)
 for i in range(18): v=V(.1);a=B+.18+rng.random()*.75;add(a,filt(ns(v),200,1600)*np.exp(-v*45)+.5*np.sin(2*np.pi*(260*v-500*v*v))*np.exp(-v*35),.35,rng.uniform(-1,1))
-# domino: tik-tik-tik coraz nizsze, na koncu lomot
-X=P['crash'];s0=P['dom']+.12
-for i in range(17):
-    a=s0+(X-.42-s0)*(i/16)**.9+.06;h=.20*(2.05/.20)**((i/16)**1.5);v=V(.18);f=1500*(.2/h)**.75;add(a,np.sin(2*np.pi*f*v)*np.exp(-v*(70-22*min(h,2)))+filt(ns(v),600,6000)*np.exp(-v*90)*.6,.28+.16*h,.6)
-v=V(.36);add(X-.38,np.sin(2*np.pi*np.cumsum(900-1500*v)/SR)*np.minimum(1,v*20),.16)
-voice(X-.62,.58,([0,.5,1],[330,520,560]),AA,.28,7)
-v=V(.8);add(X,np.sin(2*np.pi*(40*v+6*(1-np.exp(-v*18))))*np.exp(-v*6),1.1);add(X,filt(ns(v),120,2500)*np.exp(-v*13),1.0)
-v=V(.3);add(X+.05,np.sin(2*np.pi*np.cumsum(700+900*v+120*np.sin(v*90))/SR)*np.sin(np.pi*v/.3),.16)
+# cola i mietowki: plum, bulgot, gejzer
+MN=P['mint'];FZ=P['fizz'];E=P['press']
+for k in range(3): v=V(.12);add(MN+.30+k*.05,np.sin(2*np.pi*(420*v+2600*v*v)*(1+k*.15))*np.exp(-v*28),.34)
+v=V(FZ-MN);u=v/v[-1];add(MN,filt(ns(v),2500,9000)*u**2*.5,.5)
+for k in range(9): v=V(.05);add(MN+.1+rng.random()*.2,np.sin(2*np.pi*rng.uniform(500,1200)*v)*np.exp(-v*60),.12)
+v=V(.6);add(FZ,np.sin(2*np.pi*(55*v+6*(1-np.exp(-v*20))))*np.exp(-v*8),.9)
+v=V(E-FZ);add(FZ,(filt(ns(v),500,4500)*1.0+filt(ns(v),4000,12000)*.5)*np.minimum(1,v*30)*np.exp(-v*.9)*(1+.25*np.sin(2*np.pi*17*v))*np.minimum(1,(v[-1]-v)*12),.34)
+v=V(.5);add(FZ,np.sin(2*np.pi*np.cumsum(240+1500*v)/SR)*np.sin(np.pi*v/.5),.16)
+voice(FZ+.03,.85,([0,.45,1],[300,620,540]),AA,.34,8)
 # prasa i budzik
 def beeps(a,g,f=1760,j=3):
     for q in range(j): v=V(.07);add(a+q*.1,(np.sign(np.sin(2*np.pi*f*v))*.5+np.sin(2*np.pi*1.5*f*v)*.5)*np.minimum(1,(.07-v)*80),g,-.1)

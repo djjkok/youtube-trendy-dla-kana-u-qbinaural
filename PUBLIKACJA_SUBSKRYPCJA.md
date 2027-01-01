@@ -4,7 +4,7 @@
 **Tytuł:** What Do We Have to Do for You to Subscribe? 😭 (the dog decides)
 
 **Opis:**
-Dancing cat. Watermelon. Dominoes. Hydraulic press. Still 0. 😭
+Spinning cat. Watermelon. Cola + mints. Hydraulic press. Still 0. 😭
 What should Q try next? Best idea becomes the next video 👇
 QBINAURAL: sounds for loud brains 🎧
 
@@ -16,7 +16,7 @@ QBINAURAL: sounds for loud brains 🎧
 **Opis:**
 what do we have to do for you to follow?? 😭 the dog is NOT impressed 🐶 tell Q what to try next 👇
 
-#funny #animation #satisfying #hydraulicpress #dancingcat
+#funny #animation #satisfying #hydraulicpress #cat
 
 ## Render
 `cd mysli && npm install`, potem `cd ../subskrypcja && ln -sfn ../mysli/node_modules node_modules && ./build.sh`
